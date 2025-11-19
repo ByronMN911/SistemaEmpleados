@@ -1,0 +1,104 @@
+﻿@model List<SistemaEmpleados.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Página Principal";
+}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h1 class="fw-bold" style="color:#2575fc;">Buen Día <i class="fa-solid fa-hand-peace"></i></h1>
+        <p class="text-muted fs-5">Bienvenido al Sistema de Registro de Empleados</p>
+    </div>
+
+    <div class="card custom-card">
+        <div class="custom-header d-flex align-items-center gap-2">
+            <i class="fa-solid fa-list fa-lg"></i>
+            <h4 class="m-0">Lista de Empleados</h4>
+        </div>
+
+        <div class="card-body">
+
+            <a class="btn btn-gradient mb-3 d-inline-flex align-items-center gap-2"
+               asp-action="VerEmpleado"
+               asp-controller="Home"
+               asp-route-idEmpleado="0">
+                <i class="fa-solid fa-plus"></i>
+                Agregar Empleado
+            </a>
+
+            <div class="table-responsive mt-3">
+                <table class="table table-bordered table-striped align-middle shadow-sm">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Cédula</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Fecha Nac.</th>
+                            <th>Cargo</th>
+                            <th>Descripción</th>
+                            <th>Departamento</th>
+                            <th>Salario</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var empleado in Model)
+                        {
+                            <tr>
+                                <td>@empleado.Nombre</td>
+                                <td>@empleado.Apellido</td>
+                                <td>@empleado.Cedula</td>
+                                <td>@empleado.Telefono</td>
+                                <td>@empleado.Correo</td>
+                                <td>@empleado.FechaNacimiento</td>
+
+                                <td>@empleado.oCargo.NombreCargo</td>
+                                <td>@empleado.oCargo.Descripcion</td>
+                                <td>@empleado.oCargo.Departamento</td>
+                                <td>$@empleado.oCargo.Salario</td>
+
+                                <td>
+                                    @if (empleado.Estado == "Activo")
+                                    {
+                                        <span class="badge badge-activo">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-inactivo">Inactivo</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-primary btn-sm me-1 d-inline-flex align-items-center gap-1"
+                                       asp-action="VerEmpleado"
+                                       asp-controller="Home"
+                                       asp-route-idEmpleado="@empleado.IdEmpleado">
+                                        <i class="fa-solid fa-pencil"></i>
+                                        Editar
+                                    </a>
+
+                                    <a class="btn btn-danger btn-sm d-inline-flex align-items-center gap-1"
+                                       asp-action="FormularioEliminarEmpleado"
+                                       asp-controller="Home"
+                                       asp-route-idEmpleado="@empleado.IdEmpleado">
+                                        <i class="fa-solid fa-trash"></i>
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div><!-- table responsive -->
+
+        </div><!-- card-body -->
+    </div><!-- card -->
+
+</div><!-- container de todo -->

@@ -1,0 +1,70 @@
+﻿@model SistemaEmpleados.Models.ViewModels.EmpleadoVM;
+@{
+    ViewData["Title"] = "Ver Empleado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ver Empleado</h1>
+
+<div class="row">
+    <div class="col-sm-4">
+
+        <form asp-action="CrearEditarEmpleado" asp-controller="Home" method="post">
+            <input type="hidden" asp-for="oEmpleado.IdEmpleado" />
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Nombre">Nombre:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Nombre" type="text"/>
+            </div>
+            <!--Apellido-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Apellido">Apellido:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Apellido" type="text"/>
+            </div>
+            <!--Cedula-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Cedula">Cedula:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Cedula" type="text" />
+            </div>
+            <!--Fecha de Nacimiento-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.FechaNacimiento">Fecha de Nacimiento:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.FechaNacimiento" type="text" />
+            </div>
+            <!--Telefono-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Telefono">Teléfono:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Telefono" type="text" />
+            </div>
+            <!--Correo-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Correo">Correo:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Correo" type="text" />
+            </div>
+            <!--Estado-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="oEmpleado.Estado">Estado:</label>
+                <input class="form-control form-control-sm" asp-for="oEmpleado.Estado" type="text" />
+            </div>
+            <!--Select para el cargo del empleado-->
+            <div class="mb-3">
+                <label class="form-label" asp-for= "oEmpleado.IdCargo">Cargo:</label>
+                <select class="form-control form-control-sm" asp-for="oEmpleado.IdCargo" asp-items="@Model.oListaCargo">
+                    <option selected disabled>--Seleccionar--</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                @if (Model.oEmpleado.IdEmpleado == 0)
+                {
+                    <button class="btn btn-outline-primary btn-sm w-25" type="submit">Crear</button>
+                }
+                else
+                {
+                    <button class="btn btn-primary btnsmall w-25" type="submit">Actualizar</button>
+                }
+                <a class="btn btn-dark btn-sm" asp-action="Index" asp-controller="Home">Volver</a>
+             </div>
+        </form>
+    </div>
+</div>
+

@@ -1,0 +1,72 @@
+﻿@model SistemaEmpleados.Models.Empleado;
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Eliminar un Empleado</h1>
+
+<h3 class="text-danger">¿Está Seguro de Eliminar al Empleado del Sistema?</h3>
+
+<hr />
+
+<div class="row">
+    <div class="col-sm-4">
+        <form asp-action="EliminarEmpleado" asp-controller="Home" method="post">
+            <input type="hidden" asp-for="IdEmpleado" />
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="Nombre">Nombre:</label>
+                <input class="form-control form-control-sm" asp-for="Nombre" type="text" disabled />
+            </div>
+
+            <!--Apellido-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="Apellido">Apellido:</label>
+                <input class="form-control form-control-sm" asp-for="Apellido" type="text" disabled />
+            </div>
+            <!--Cedula-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="Cedula">Cedula:</label>
+                <input class="form-control form-control-sm" asp-for="Cedula" type="text" disabled />
+            </div>
+            <!--Fecha de Nacimiento-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="FechaNacimiento">Fecha de Nacimiento:</label>
+                <input class="form-control form-control-sm" asp-for="FechaNacimiento" type="text" disabled />
+            </div>
+            <!--Telefono-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="Telefono">Teléfono:</label>
+                <input class="form-control form-control-sm" asp-for="Telefono" type="text" disabled />
+            </div>
+            <!--Correo-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="Correo">Correo:</label>
+                <input class="form-control form-control-sm" asp-for="Correo" type="text" disabled />
+            </div>
+
+            <!--Estado-->
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="Estado">Estado:</label>
+                <input class="form-control form-control-sm" asp-for="Estado" type="text" disabled />
+            </div>
+
+            <!--Cargo-->
+            <div class="mb-2">
+                <label class="form-label" asp-for="IdCargo">Cargo:</label>
+                <input class="form-control form-control-sm" asp-for="oCargo.NombreCargo" type="text" disabled/>
+            </div>
+
+            <div class="mb-2">
+                <button class="btn btn-danger btn-sm w-25" type="submit">Eliminar</button>
+                <a class="btn btn-dark btn-sm" asp-action="Index" asp-controller="Home">Volver</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
